@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dinámicas de Navidad · Juegos y Marcador</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes snowfall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .snowflake {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: 0;
+      color: rgba(255, 255, 255, 0.75);
+      animation: snowfall linear infinite;
+      user-select: none;
+    }
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      animation: twinkle 1.7s ease-in-out infinite;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .navidad-bg {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(220, 38, 38, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(22, 163, 74, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.2), transparent 45%),
+        linear-gradient(155deg, #092017 0%, #111827 52%, #290c14 100%);
+    }
+  </style>
+</head>
+<body class="navidad-bg text-slate-100 antialiased min-h-screen m-0 p-0 relative overflow-x-hidden">
+
+  <!-- Nieve decorativa -->
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- Luces de Navidad -->
+  <div class="relative z-10 w-full border-b border-amber-300/20 bg-black/25 backdrop-blur-sm">
+    <div class="max-w-4xl mx-auto px-5 py-2.5 flex items-center justify-between" aria-hidden="true">
+      <span class="bulb bg-red-500 text-red-400" style="animation-delay:0s"></span>
+      <span class="bulb bg-amber-400 text-amber-300" style="animation-delay:.25s"></span>
+      <span class="bulb bg-emerald-400 text-emerald-300" style="animation-delay:.5s"></span>
+      <span class="bulb bg-sky-400 text-sky-300" style="animation-delay:.75s"></span>
+      <span class="bulb bg-red-500 text-red-400" style="animation-delay:1s"></span>
+      <span class="bulb bg-amber-400 text-amber-300" style="animation-delay:.15s"></span>
+      <span class="bulb bg-emerald-400 text-emerald-300" style="animation-delay:.4s"></span>
+      <span class="bulb bg-pink-400 text-pink-300" style="animation-delay:.65s"></span>
+      <span class="bulb bg-amber-400 text-amber-300" style="animation-delay:.9s"></span>
+      <span class="bulb bg-red-500 text-red-400" style="animation-delay:.3s"></span>
+      <span class="bulb bg-emerald-400 text-emerald-300" style="animation-delay:.55s"></span>
+      <span class="bulb bg-sky-400 text-sky-300" style="animation-delay:.8s"></span>
+    </div>
+  </div>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 pt-7 pb-16 space-y-8">
+
+    <!-- Título festivo -->
+    <header class="text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-extrabold tracking-widest uppercase mb-3">
+        🎄 Fiesta de Fin de Año · Dinámicas de Trabajo
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
+        Juegos de Navidad
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-xl mx-auto">
+        Entra a cada juego con su Google Form y lleva el puntaje en vivo abajo para proclamar al ganador.
+      </p>
+    </header>
+
+    <!-- Tarjetas de los 2 juegos -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- JUEGO 1 -->
+      <article class="rounded-3xl bg-gradient-to-b from-emerald-900/85 to-slate-950/95 border-2 border-emerald-400/40 p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-extrabold uppercase tracking-wider">
+              Juego 1 · +10 pts / acierto
+            </span>
+            <span class="text-3xl" aria-hidden="true">🕵️‍♂️🎄</span>
+          </div>
+
+          <h2 class="text-2xl font-black text-white leading-tight">
+            ¿Quién es el registrador misterioso?
+          </h2>
+          <p class="text-sm text-emerald-100/85 mt-2">
+            Escribe una pista y el nombre del compañero. Quien adivine en vivo suma <strong>+10 pts</strong> (y <strong>+5 pts bonus</strong> si acierta al primer intento).
+          </p>
+        </div>
+
+        <div class="mt-5 space-y-2.5">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUetR_dHwk-pVd2szilA8PEoNKiqAXJ0U9DFxxia7q5h7OAg/viewform"
+             target="_blank" rel="noopener noreferrer"
+             class="block w-full text-center py-3.5 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-base shadow-lg transition">
+            🎁 Entrar al Juego 1
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button"
+                    data-copy="https://docs.google.com/forms/d/e/1FAIpQLSdUetR_dHwk-pVd2szilA8PEoNKiqAXJ0U9DFxxia7q5h7OAg/viewform"
+                    class="copy-btn py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white cursor-pointer transition">
+              📋 Copiar enlace
+            </button>
+            <a href="https://docs.google.com/forms/d/1u5JdACaI78JHSJdfKwlYvdkZ-ZC5Ks--GGSkgwqsPT8/edit#responses"
+               target="_blank" rel="noopener noreferrer"
+               class="text-center py-2.5 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-xs font-bold text-amber-200 transition">
+              🔒 Respuestas (Admin)
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- JUEGO 2 -->
+      <article class="rounded-3xl bg-gradient-to-b from-red-900/85 to-slate-950/95 border-2 border-amber-400/45 p-6 shadow-2xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
+              Juego 2 · +20 pts / absolución
+            </span>
+            <span class="text-3xl" aria-hidden="true">⚖️🎅</span>
+          </div>
+
+          <h2 class="text-2xl font-black text-white leading-tight">
+            El juicio del año
+          </h2>
+          <p class="text-sm text-red-100/85 mt-2">
+            5 cargos para <strong>Participante 1</strong> y 5 para <strong>Participante 2</strong>. Cada voto <strong>Inocente</strong> da <strong>+20 pts</strong> (+15 bonus por 5/5). ¡Gana quien salga absuelto!
+          </p>
+        </div>
+
+        <div class="mt-5 space-y-2.5">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdvAt4Ji21Jxd7X6ZP7RykwZqU_xIW5U78p8va7SXRlYcgKVw/viewform"
+             target="_blank" rel="noopener noreferrer"
+             class="block w-full text-center py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base shadow-lg transition">
+            ⚖️ Entrar al Juego 2
+          </a>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button"
+                    data-copy="https://docs.google.com/forms/d/e/1FAIpQLSdvAt4Ji21Jxd7X6ZP7RykwZqU_xIW5U78p8va7SXRlYcgKVw/viewform"
+                    class="copy-btn py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white cursor-pointer transition">
+              📋 Copiar enlace
+            </button>
+            <a href="https://docs.google.com/forms/d/10IrWjXjJa7zCVXPb1rFYV-QVmJmVfWfL52AyRuYyV9Q/edit#responses"
+               target="_blank" rel="noopener noreferrer"
+               class="text-center py-2.5 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-xs font-bold text-amber-200 transition">
+              🔒 Respuestas (Admin)
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== MARCADOR INTEGRADO ==================== -->
+    <section class="rounded-3xl bg-slate-950/85 border-2 border-amber-400/40 p-5 sm:p-6 shadow-2xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Sistema de Puntos en Vivo</p>
+          <h2 class="text-2xl font-black text-white">🏆 Marcador y Ganador</h2>
+        </div>
+        <button id="btn-reset-all" type="button"
+                class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-red-500/30 border border-white/15 text-xs font-bold text-slate-200 cursor-pointer transition">
+          🔄 Reiniciar puntos
+        </button>
+      </div>
+
+      <!-- BLOQUE A: PUNTOS JUEGO 2 (EL JUICIO 5 vs 5) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-amber-200">⚖️ Juego 2: El Juicio del Año (toca cada cargo para marcar veredicto)</h3>
+          <span class="text-xs text-slate-300">🟢 Inocente = <strong>+20 pts</strong> · 🔴 Culpable = <strong>0 pts</strong> · 5/5 = <strong>+15 bonus</strong></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Participante 1 -->
+          <div class="rounded-2xl bg-emerald-950/60 border border-emerald-400/35 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <input id="j-name-1" type="text" value="Participante 1" aria-label="Nombre Participante 1"
+                     class="bg-transparent border-b border-emerald-400/40 text-white font-black text-base w-full focus:outline-none focus:border-amber-300" />
+              <span id="j-pts-1" class="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 font-black text-sm whitespace-nowrap">0 pts</span>
+            </div>
+            <div id="j-cases-1" class="grid grid-cols-5 gap-2"></div>
+            <p id="j-meta-1" class="text-xs text-emerald-200/80"></p>
+          </div>
+
+          <!-- Participante 2 -->
+          <div class="rounded-2xl bg-red-950/60 border border-red-400/35 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <input id="j-name-2" type="text" value="Participante 2" aria-label="Nombre Participante 2"
+                     class="bg-transparent border-b border-red-400/40 text-white font-black text-base w-full focus:outline-none focus:border-amber-300" />
+              <span id="j-pts-2" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-sm whitespace-nowrap">0 pts</span>
+            </div>
+            <div id="j-cases-2" class="grid grid-cols-5 gap-2"></div>
+            <p id="j-meta-2" class="text-xs text-amber-200/80"></p>
+          </div>
+        </div>
+
+        <!-- Banner Ganador del Juicio -->
+        <div id="juicio-winner-banner" class="rounded-2xl bg-white/5 border border-amber-400/30 px-4 py-3 text-center text-sm font-bold text-amber-200">
+          Marca los 5 cargos de cada participante para determinar al ganador absuelto del Juicio.
+        </div>
+      </div>
+
+      <!-- BLOQUE B: PUNTOS JUEGO 1 (REGISTRADOR MISTERIOSO) + TABLA GENERAL -->
+      <div class="space-y-3 pt-4 border-t border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-emerald-300">🕵️ Juego 1: Tabla de Aciertos (Registrador Misterioso)</h3>
+          <span class="text-xs text-slate-300">Acierto = <strong>+10 pts</strong> · Primer intento = <strong>+5 bonus</strong></span>
+        </div>
+
+        <form id="add-player-form" class="flex gap-2">
+          <input id="new-player-name" type="text" placeholder="Nombre del participante o mesa (ej. Ana / Mesa 1)"
+                 class="flex-1 rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm cursor-pointer transition">
+            + Agregar
+          </button>
+        </form>
+
+        <div id="players-list" class="space-y-2"></div>
+
+        <!-- Gran Ganador Juego 1 -->
+        <div id="rm-winner-banner" class="rounded-2xl bg-gradient-to-r from-emerald-900/70 via-amber-500/20 to-red-900/70 border border-amber-300/40 px-4 py-3 text-center text-sm font-black text-white">
+          👑 Suma puntos a los participantes para ver al líder del Registrador Misterioso.
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400">
+      ✨ ¡Feliz Navidad y próspero Año Nuevo sin expedientes pendientes! ✨
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      /* Nieve */
+      var snow = document.getElementById("snow");
+      var icons = ["❄", "❅", "✦", "•"];
+      for (var i = 0; i < 20; i++) {
+        var s = document.createElement("span");
+        s.className = "snowflake";
+        s.textContent = icons[i % icons.length];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.fontSize = (10 + Math.random() * 12) + "px";
+        s.style.animationDuration = (7 + Math.random() * 9) + "s";
+        s.style.animationDelay = (-Math.random() * 10) + "s";
+        snow.appendChild(s);
+      }
+
+      /* Copiar enlaces */
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              var orig = btn.textContent;
+              btn.textContent = "✅ ¡Copiado!";
+              setTimeout(function () { btn.textContent = orig; }, 1800);
+            });
+          }
+        });
+      });
+
+      /* Estado persistente en localStorage */
+      var KEY = "navidad.marcador.v1";
+      var state = {
+        p1Name: "Participante 1",
+        p2Name: "Participante 2",
+        p1Cases: [null, null, null, null, null], // null | "inoc" | "culp"
+        p2Cases: [null, null, null, null, null],
+        players: [
+          { name: "Participante 1", pts: 0 },
+          { name: "Participante 2", pts: 0 }
+        ]
+      };
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && Array.isArray(saved.p1Cases)) state = saved;
+      } catch (e) {}
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function calcJuicio(cases) {
+        var inoc = cases.filter(function (c) { return c === "inoc"; }).length;
+        var culp = cases.filter(function (c) { return c === "culp"; }).length;
+        var bonus = inoc === 5 ? 15 : 0;
+        return { inoc: inoc, culp: culp, bonus: bonus, pts: inoc * 20 + bonus };
+      }
+
+      function renderJuicio() {
+        document.getElementById("j-name-1").value = state.p1Name;
+        document.getElementById("j-name-2").value = state.p2Name;
+
+        [1, 2].forEach(function (num) {
+          var cases = num === 1 ? state.p1Cases : state.p2Cases;
+          var wrap = document.getElementById("j-cases-" + num);
+          wrap.innerHTML = "";
+          cases.forEach(function (val, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            var label = num === 1 ? "C" + (idx + 1) : "C" + (idx + 6);
+            var icon = val === "inoc" ? "🟢" : (val === "culp" ? "🔴" : "⏳");
+            btn.className = "py-2 rounded-xl border text-xs font-extrabold cursor-pointer transition flex flex-col items-center " +
+              (val === "inoc"
+                ? "bg-emerald-500/30 border-emerald-400 text-emerald-100"
+                : val === "culp"
+                  ? "bg-red-500/30 border-red-400 text-red-100"
+                  : "bg-white/10 border-white/15 text-slate-300 hover:bg-white/15");
+            btn.innerHTML = '<span>' + icon + '</span><span>' + label + '</span>';
+            btn.title = "Clic para alternar: Pendiente → Inocente (+20) → Culpable (0)";
+            btn.addEventListener("click", function () {
+              cases[idx] = val === null ? "inoc" : (val === "inoc" ? "culp" : null);
+              save();
+              renderJuicio();
+            });
+            wrap.appendChild(btn);
+          });
+
+          var r = calcJuicio(cases);
+          document.getElementById("j-pts-" + num).textContent = r.pts + " pts";
+          document.getElementById("j-meta-" + num).textContent =
+            "🟢 " + r.inoc + " absuelto(s) · 🔴 " + r.culp + " culpable(s)" + (r.bonus ? " · ⭐ +15 bonus 5/5" : "");
+        });
+
+        var r1 = calcJuicio(state.p1Cases);
+        var r2 = calcJuicio(state.p2Cases);
+        var banner = document.getElementById("juicio-winner-banner");
+        var totalMarked = r1.inoc + r1.culp + r2.inoc + r2.culp;
+        if (totalMarked === 0) {
+          banner.textContent = "Marca los 5 cargos de cada participante para determinar al ganador absuelto del Juicio.";
+        } else if (r1.pts > r2.pts) {
+          banner.textContent = "🏆 Ganador del Juicio: " + state.p1Name + " (" + r1.pts + " pts · " + r1.inoc + " absoluciones)";
+        } else if (r2.pts > r1.pts) {
+          banner.textContent = "🏆 Ganador del Juicio: " + state.p2Name + " (" + r2.pts + " pts · " + r2.inoc + " absoluciones)";
+        } else {
+          banner.textContent = "🥂 Empate en el Juicio (" + r1.pts + " pts cada uno) — ¡Desempate de 10 s de defensa o brindis doble!";
+        }
+      }
+
+      function renderPlayers() {
+        var list = document.getElementById("players-list");
+        list.innerHTML = "";
+        var sorted = state.players.slice().sort(function (a, b) { return b.pts - a.pts; });
+
+        sorted.forEach(function (pl, rank) {
+          var origIdx = state.players.indexOf(pl);
+          var row = document.createElement("div");
+          row.className = "flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5";
+
+          var left = document.createElement("div");
+          left.className = "flex items-center gap-2 min-w-0";
+          var medal = rank === 0 && pl.pts > 0 ? "🥇" : (rank === 1 && pl.pts > 0 ? "🥈" : (rank === 2 && pl.pts > 0 ? "🥉" : "🎄"));
+          left.innerHTML = '<span class="text-base">' + medal + '</span><span class="font-extrabold text-sm text-white truncate"></span><span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-black">' + pl.pts + ' pts</span>';
+          left.children[1].textContent = pl.name;
+
+          var actions = document.createElement("div");
+          actions.className = "flex items-center gap-1.5";
+          [
+            { label: "+10", delta: 10, cls: "bg-emerald-500 hover:bg-emerald-400 text-slate-950" },
+            { label: "+5", delta: 5, cls: "bg-amber-400 hover:bg-amber-300 text-slate-950" },
+            { label: "-5", delta: -5, cls: "bg-white/10 hover:bg-white/20 text-slate-200" }
+          ].forEach(function (a) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = a.label;
+            b.className = "px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition " + a.cls;
+            b.addEventListener("click", function () {
+              state.players[origIdx].pts = Math.max(0, state.players[origIdx].pts + a.delta);
+              save();
+              renderPlayers();
+            });
+            actions.appendChild(b);
+          });
+
+          var del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "✕";
+          del.className = "px-2 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-red-400 cursor-pointer";
+          del.addEventListener("click", function () {
+            state.players.splice(origIdx, 1);
+            save();
+            renderPlayers();
+          });
+          actions.appendChild(del);
+
+          row.appendChild(left);
+          row.appendChild(actions);
+          list.appendChild(row);
+        });
+
+        var top = sorted[0];
+        var rmBanner = document.getElementById("rm-winner-banner");
+        if (!top || top.pts === 0) {
+          rmBanner.textContent = "👑 Suma puntos a los participantes para ver al líder del Registrador Misterioso.";
+        } else {
+          var tied = sorted.filter(function (p) { return p.pts === top.pts; });
+          if (tied.length > 1) {
+            rmBanner.textContent = "👑 Empate en el 1er lugar: " + tied.map(function (p) { return p.name; }).join(" y ") + " (" + top.pts + " pts)";
+          } else {
+            rmBanner.textContent = "👑 Ganador del Registrador Misterioso: " + top.name + " con " + top.pts + " puntos";
+          }
+        }
+      }
+
+      document.getElementById("j-name-1").addEventListener("input", function () {
+        state.p1Name = this.value || "Participante 1";
+        save();
+        renderJuicio();
+      });
+      document.getElementById("j-name-2").addEventListener("input", function () {
+        state.p2Name = this.value || "Participante 2";
+        save();
+        renderJuicio();
+      });
+      document.getElementById("add-player-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("new-player-name");
+        var name = input.value.trim();
+        if (!name) return;
+        state.players.push({ name: name, pts: 0 });
+        input.value = "";
+        save();
+        renderPlayers();
+      });
+      document.getElementById("btn-reset-all").addEventListener("click", function () {
+        state.p1Cases = [null, null, null, null, null];
+        state.p2Cases = [null, null, null, null, null];
+        state.players.forEach(function (p) { p.pts = 0; });
+        save();
+        renderJuicio();
+        renderPlayers();
+      });
+
+      renderJuicio();
+      renderPlayers();
+    })();
+  </script>
+</body>
+</html>
